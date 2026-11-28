@@ -5,6 +5,9 @@ import Footer from '../components/Footer.astro';
 import { waLink } from '../lib/content';
 import Analytics from '@vercel/analytics/astro';
 
+// Google Analytics 4 — tag do Google (conta VERO, propriedade "Site VERO"). Vazio = desligado.
+const GA_ID = 'GTM-P7W8VLK7';
+
 interface Props {
   title: string;
   description: string;
@@ -68,6 +71,17 @@ const schemas = [org, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) :
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  {GA_ID && (
+    <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${GA_ID}`}></script>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+      </script>
+    </>
+  )}
 </head>
 <body>
   <Header solid={solidHeader} />

@@ -60,7 +60,7 @@ document.querySelectorAll<HTMLFormElement>('.lead-form form').forEach((form) => 
       box.classList.add('sent');
       form.dispatchEvent(new CustomEvent('lead:enviado', { bubbles: true }));
       // Evento para Google Analytics / Meta Pixel, se instalados
-      (window as any).dataLayer?.push({ event: 'lead', origem: data.origem });
+      (window as any).gtag?.('event', 'generate_lead', { origem: data.origem });
       (window as any).fbq?.('track', 'Lead', { content_name: data.origem });
     } catch {
       box.classList.add('error');
@@ -73,7 +73,7 @@ document.querySelectorAll<HTMLFormElement>('.lead-form form').forEach((form) => 
 // ---------- Cliques no WhatsApp (para Google Analytics / Meta Pixel) ----------
 document.querySelectorAll<HTMLAnchorElement>('[data-track]').forEach((a) =>
   a.addEventListener('click', () => {
-    (window as any).dataLayer?.push({ event: a.dataset.track, corretor: a.dataset.corretor });
+    (window as any).gtag?.('event', 'clique_whatsapp', { tipo: a.dataset.track, corretor: a.dataset.corretor || 'VERO' });
     (window as any).fbq?.('track', 'Contact', { content_name: a.dataset.corretor || a.dataset.track });
   }),
 );
