@@ -79,6 +79,7 @@ const jsonLd = [
     <div>
       <span class="eyebrow">{i.revenda && 'Revenda · '}{i.status}{i.entrega && ` · Entrega ${i.entrega}`}</span>
       <h1>{i.nome}</h1>
+      {i.chamada && <p class="prop-chamada">{i.chamada}</p>}
       <p class="addr">{enderecoCompleto}{i.construtora && ` · ${i.construtora}`}</p>
       {i.tags && i.tags.filter((t) => t !== 'Revenda').length > 0 && (
         <div class="city-links" style="margin-top:14px">{i.tags.filter((t) => t !== 'Revenda').map((t) => <span class="chip">{t}</span>)}</div>

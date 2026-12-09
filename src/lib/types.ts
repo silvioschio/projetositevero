@@ -28,6 +28,7 @@ export interface Imovel {
   suitesMax?: number;
   distanciaPraia?: string;
   entrega?: string;
+  chamada?: string;      // destaque abaixo do nome na página do imóvel
   areaLazer?: string;
   preco?: string;        // texto livre: "Sob consulta", "A partir de R$ 890 mil"
   valorReferencia?: number; // valor "a partir de" em número, só para a calculadora (não aparece na página)

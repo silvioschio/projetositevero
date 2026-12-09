@@ -183,6 +183,7 @@ section { padding: 110px 0; }
 .prop-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: 24px 0 30px; flex-wrap: wrap; }
 .prop-head h1 { font-family: var(--serif); font-size: clamp(40px, 5vw, 64px); font-weight: 500; line-height: 1.05; margin: 8px 0; }
 .prop-head .addr { color: var(--muted); }
+.prop-chamada { display: inline-block; margin: 6px 0 12px; padding: 8px 16px; border: 1px solid var(--gold-soft); background: rgba(184,151,99,.12); color: var(--gold-dark); font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-radius: 4px; }
 .prop-price { text-align: right; }
 .prop-price small { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .prop-price strong { font-family: var(--serif); font-size: 34px; font-weight: 500; }

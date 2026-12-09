@@ -26,6 +26,8 @@ export const imovel = defineType({
       options: { list: ['Pré-lançamento', 'Lançamento', 'Em obras', 'Pronto para morar', 'Disponível'] }, validation: (r) => r.required() }),
     defineField({ name: 'tipo', title: 'Tipo', type: 'string', group: 'principal', initialValue: 'Apartamento',
       options: { list: ['Apartamento', 'Cobertura', 'Studio', 'Casa', 'Terreno / Chácara', 'Sala comercial'] }, validation: (r) => r.required() }),
+    defineField({ name: 'chamada', title: 'Destaque abaixo do nome', type: 'string', group: 'principal',
+      description: 'Opcional. Frase curta que aparece em destaque logo abaixo do nome, na página do imóvel. Ex.: ENTREGA INÍCIO DE 2027' }),
     defineField({ name: 'destaque', title: 'Mostrar em destaque na página inicial?', type: 'boolean', group: 'principal', initialValue: false }),
     defineField({ name: 'ordem', title: 'Ordem no site', type: 'number', group: 'principal',
       description: 'Opcional. Menor número aparece primeiro (ex.: 10, 20, 30). Sem número, o imóvel aparece antes dos numerados, do mais novo para o mais antigo.' }),
