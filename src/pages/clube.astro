@@ -1,0 +1,434 @@
+---
+// Clube de Investimentos Imobiliários (Itapema e Porto Belo, com Silvio Schio).
+// As ofertas do mês ficam FIXAS aqui (lista `ofertas`): para trocar, edite a lista e as fotos em public/img/clube/.
+// "Preço típico" = mediana do R$/m² da mesma categoria no site, calculada em 12/12/2026.
+// O cadastro vai para o Kommo com origem "clube" (etiqueta "Clube de Investimentos"), sempre para o Silvio.
+import Base from '../layouts/Base.astro';
+import { waLink } from '../lib/content';
+
+const atualizado = '12/12/2026';
+const mes = 'dezembro de 2026';
+
+const categorias = {
+  mp: { nome: 'Apartamentos em Meia Praia, Itapema', tipico: 14062 },
+  mo: { nome: 'Apartamentos no Morretes, Itapema', tipico: 9961 },
+  pb: { nome: 'Apartamentos em Porto Belo', tipico: 13333 },
+  ca: { nome: 'Casas em Porto Belo', tipico: 9041 },
+} as const;
+type Cat = keyof typeof categorias;
+
+const lista: { slug: string; nome: string; bairro: string; cat: Cat; preco: number; area: number; estagio: string; resumo: string }[] = [
+  { slug: 'diamante-residence-apto-502-itapema-revenda', nome: 'Diamante Residence · Apto 502', bairro: 'Meia Praia, Itapema', cat: 'mp', preco: 1300000, area: 123, estagio: 'Pronto', resumo: '123 m² · 3 dormitórios (1 suíte) · 2 vagas · mobiliado e climatizado' },
+  { slug: 'harmony-residence-apto-801-itapema-revenda', nome: 'Harmony Residence · Apto 801', bairro: 'Meia Praia, Itapema', cat: 'mp', preco: 1170000, area: 104, estagio: 'Pronto', resumo: '104 m² · 3 suítes · 2 vagas · piscina aquecida' },
+  { slug: 'raro-residencial-apto-901-itapema-revenda', nome: 'Raro Residencial · Apto 901', bairro: 'Morretes, Itapema', cat: 'mo', preco: 520000, area: 70, estagio: 'Na planta', resumo: '70 m² · 2 suítes · 1 vaga · entrega nov/2028' },
+  { slug: 'sobrado-rua-mario-padilha-unidade-03-porto-belo-revenda', nome: 'Sobrado no Jardim Dourado · Unidade 03', bairro: 'Jardim Dourado, Porto Belo', cat: 'ca', preco: 660000, area: 105, estagio: 'Pronto', resumo: '105 m² · 2 suítes · 2 vagas · semimobiliado · aceita financiamento' },
+  { slug: 'de-ville-apto-602-porto-belo-revenda', nome: 'De Ville · Apto 602', bairro: 'Perequê, Porto Belo', cat: 'pb', preco: 750000, area: 69.65, estagio: 'Pronto', resumo: '69,65 m² · 2 dormitórios (1 suíte) · 1 vaga · frente leste' },
+  { slug: 'mellizo-residence-apto-1302-torre-a-itapema-revenda', nome: 'Mellizo Residence · Apto 1302 A', bairro: 'Morretes, Itapema', cat: 'mo', preco: 550000, area: 67.85, estagio: 'Na planta', resumo: '67,85 m² · 2 suítes · 1 vaga · entrega dez/2028' },
+  { slug: 'la-joie-apto-601-itapema-revenda', nome: 'La Joie · Apto 601', bairro: 'Meia Praia, Itapema', cat: 'mp', preco: 1590000, area: 128, estagio: 'Pronto', resumo: '128 m² · 3 suítes · 2 vagas · frente norte · aceita financiamento' },
+  { slug: 'sense-106-apto-803-porto-belo-revenda', nome: 'Sense 106 · Apto 803', bairro: 'Perequê, Porto Belo', cat: 'pb', preco: 699000, area: 62, estagio: 'Na planta', resumo: '62 m² · 2 dormitórios (1 suíte) · 1 vaga · entrega dez/2028' },
+  { slug: 'sobrado-rua-beija-flor-unidade-03-porto-belo-revenda', nome: 'Sobrado no Perequê · Unidade 03', bairro: 'Perequê, Porto Belo', cat: 'ca', preco: 650000, area: 96, estagio: 'Pronto', resumo: '96 m² · 2 suítes · 1 vaga · semimobiliado' },
+];
+
+const brl = (v: number) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const ofertas = lista.map((o, i) => {
+  const m2 = o.preco / o.area;
+  const desconto = Math.round((1 - m2 / categorias[o.cat].tipico) * 100);
+  return { ...o, i, m2, desconto, cidade: o.bairro.split(',')[1].trim(),
+    wa: waLink(`Olá, Silvio! Vi no Clube de Investimentos Imobiliários o imóvel ${o.nome} (${o.bairro}, ${brl(o.preco)}) e quero saber mais.`) };
+});
+const chips = [['all', `Todas (${ofertas.length})`], ...Object.entries(categorias).map(([k, c]) => [k, `${c.nome} (${ofertas.filter((o) => o.cat === k).length})`])];
+
+const passos = [
+  ['Você se cadastra', 'Nome, contato, objetivo, cidade e faixa de valor. Leva um minuto.'],
+  ['Eu entro em contato', 'Uma conversa rápida para entender o momento, o prazo e a forma de pagamento.'],
+  ['Você recebe a seleção do mês', 'Imóveis filtrados pelo seu perfil, com preço por m² e comparação com a categoria.'],
+  ['Apresentação por vídeo', 'Se um imóvel chamar a atenção, mostro em call: região, prédio, planta, custos e condições.'],
+];
+const metodo = [
+  ['V', 'Validação jurídica', 'Documentação do imóvel e do vendedor analisada antes de qualquer proposta.'],
+  ['E', 'Estratégia de aquisição', 'Morar, veranear ou investir: o imóvel certo depende do que você quer com ele.'],
+  ['R', 'Rigor analítico', 'Preço por m², comparáveis da região, condomínio, IPTU e liquidez na revenda.'],
+  ['O', 'Operação transparente', 'Condições, prazos e custos na mesa desde o começo, e acompanhamento até a entrega.'],
+];
+const clareza = [
+  ['Pontos fortes e de atenção', 'Sol, vista, planta, vizinhança e custo de manter: o que valoriza e o que pede cuidado, sempre em relação ao seu objetivo.'],
+  ['Condições claras desde cedo', 'Entrada, parcelas, reforços, financiamento e permuta apresentados no começo da conversa.'],
+  ['Documentos com calma', 'Contrato e documentação enviados antes da decisão, para você revisar com tempo e com quem confia.'],
+];
+const perfis = [
+  { rot: 'Morar no litoral', tit: '“Quero viver aqui”', txt: 'Você procura o lugar do dia a dia: bairro, sol, planta e vizinhança que combinam com a sua rotina.', itens: ['Bairros comparados pelo seu dia a dia, não só pela foto', 'Sol, vista, barulho e acesso conhecidos antes da visita', 'Custo de manter claro desde o início'], btn: 'Quero morar' },
+  { rot: 'Segunda casa', tit: '“Quero um lugar para a família”', txt: 'Fins de semana, férias e verões em Porto Belo ou Itapema, sem dor de cabeça quando você não estiver aqui.', itens: ['Praticidade para chegar, usar e fechar o imóvel', 'Espaço para receber a família', 'Condomínio e manutenção pensados para quem vem na temporada'], btn: 'Quero uma segunda casa' },
+  { rot: 'Investir', tit: '“Quero construir patrimônio”', txt: 'Valorização, aluguel por temporada ou anual e um ativo que faça sentido no seu plano de longo prazo.', itens: ['Preço por m² e comparáveis na mesa', 'Temporada com gestão profissional pela nossa parceria com a Seazone', 'Liquidez na revenda e custos com o imóvel vazio'], btn: 'Quero investir' },
+];
+const riscos = [
+  ['Preço sem referência', 'Sem preço por m² e comparáveis, não dá para saber se a oferta é boa.'],
+  ['Custo de manter fora da conta', 'Condomínio, IPTU e manutenção mudam o resultado de quem mora, veraneia ou aluga.'],
+  ['Revenda que ninguém comenta', 'Alguns imóveis vendem rápido; outros prendem o seu capital por muito tempo.'],
+  ['Sol, vista e vizinhança', 'Posição solar, barulho e entorno aparecem no dia a dia, não na foto.'],
+  ['Condições mal lidas', 'Entrada, reforços, correção pelo CUB e entrega das chaves mudam o sentido de uma compra na planta.'],
+];
+const credenciais = [
+  ['Corretor', 'CRECI 70.345 F', 'Atendimento direto, do primeiro contato ao fechamento.'],
+  ['Imobiliária', 'VERO · CRECI 11.180-J', 'Lançamentos, imóveis prontos, alto padrão e locação.'],
+  ['Temporada', 'Parceria Seazone', 'Gestão profissional de aluguel por temporada para quem investe.'],
+  ['Equipe', 'Corretores locais', 'Visitas, vídeos e acompanhamento presencial em Porto Belo e Itapema.'],
+];
+---
+<Base solidHeader
+  title="Clube de Investimentos Imobiliários | Porto Belo e Itapema | VERO"
+  description="Receba todo mês uma seleção curta de imóveis em Porto Belo e Itapema, com preço por m² comparado ao típico da categoria. Com Silvio Schio, da VERO Soluções Imobiliárias."
+  image="/img/clube/orla.jpg"
+  whatsMsg="Olá, Silvio! Vim pela página do Clube de Investimentos Imobiliários.">
+<main class="cl">
+
+  <header class="cl-hero" id="topo">
+    <div class="cl-wrap cl-hero-grid">
+      <div>
+        <span class="cl-lab">Clube de Investimentos Imobiliários · Itapema e Porto Belo</span>
+        <h1>Imóveis no litoral de SC que fazem sentido para o seu objetivo.</h1>
+        <p class="cl-lead">Eu sou Silvio Schio, corretor e fundador da VERO Soluções Imobiliárias. Cadastre-se e receba todo mês uma seleção curta de imóveis em Porto Belo e Itapema, com preço por metro quadrado, contexto da região e os pontos de atenção de cada um.</p>
+        <div class="cl-row">
+          <a class="btn btn-gold" href="#cadastro">Quero receber as ofertas</a>
+          <a class="btn btn-outline" href="#ofertas">Ver as ofertas do mês</a>
+        </div>
+        <div class="cl-facts">
+          <div><b>{ofertas.length} ofertas</b><span>Abaixo do preço típico por m² da categoria, com foto e números.</span></div>
+          <div><b>2 cidades</b><span>Porto Belo e Itapema: onde a VERO atua e conhece rua por rua.</span></div>
+          <div><b>Por vídeo</b><span>A maioria dos nossos clientes é de fora e decide por call, com acompanhamento.</span></div>
+        </div>
+      </div>
+      <div class="cl-ph">
+        <img src="/img/clube/silvio-schio.jpg" width="900" height="1200" alt="Silvio Schio sentado à mesa no escritório da VERO, com notebook e caneca da VERO">
+        <div class="cl-cap"><b>Silvio Schio</b><span>Corretor e fundador da VERO · CRECI 70.345 F</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="cl-band cl-alt" id="ofertas">
+    <div class="cl-wrap">
+      <span class="cl-lab">Ofertas do mês · {mes}</span>
+      <h2>Ofertas do mês em Porto Belo e Itapema</h2>
+      <p class="cl-lead">{ofertas.length === 9 ? 'Nove' : ofertas.length} imóveis com preço por metro quadrado abaixo do típico da sua categoria. Busque por nome, bairro ou cidade, filtre por categoria e fale comigo no WhatsApp já citando o imóvel.</p>
+
+      <div class="cl-note"><b>Como ler o preço por metro quadrado.</b> Cada imóvel mostra o preço dividido pela área privativa. O preço típico é a mediana dos imóveis da mesma categoria anunciados no site da VERO em {atualizado}. O selo mostra quanto cada um está abaixo desse valor. É uma referência da nossa vitrine, não uma avaliação: na conversa eu mostro localização, estado do imóvel, custos e condições de cada um.</div>
+
+      <div class="cl-tools">
+        <div><label for="cl-q">Buscar por nome, bairro ou cidade</label><input id="cl-q" type="search" placeholder="Ex.: Meia Praia, Perequê, Harmony…"></div>
+        <div><label for="cl-ord">Ordenar</label>
+          <select id="cl-ord"><option value="sel">Ordem da seleção</option><option value="desc">Maior desconto</option><option value="pa">Menor preço</option><option value="pd">Maior preço</option><option value="m2">Menor preço por m²</option></select></div>
+      </div>
+      <div class="cl-chips" id="cl-chips">
+        {chips.map(([k, l]) => <button type="button" data-c={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{l}</button>)}
+      </div>
+      <p class="cl-count" id="cl-count">Mostrando {ofertas.length} de {ofertas.length} ofertas do mês.</p>
+      <div class="cl-grid" id="cl-grid">
+        {ofertas.map((o) => (
+          <article class="cl-card" data-c={o.cat} data-i={o.i} data-p={o.preco} data-m={Math.round(o.m2)} data-d={o.desconto}
+            data-t={`${o.nome} ${o.bairro} ${categorias[o.cat].nome}`}>
+            <div class="cl-im">
+              <img src={`/img/clube/${o.slug}.jpg`} width="900" height="640" alt={`Foto de ${o.nome}`} loading="lazy">
+              <span class="cl-tag c">{o.cidade}</span><span class="cl-tag s">{o.estagio}</span>
+            </div>
+            <div class="cl-bd">
+              <span class="cl-cat">{categorias[o.cat].nome}</span>
+              <h3>{o.nome}</h3>
+              <div class="cl-loc">{o.bairro}</div>
+              <div class="cl-pr">{brl(o.preco)}</div>
+              <div class="cl-m2"><b>{brl(o.m2)}</b> por m² · típico {brl(categorias[o.cat].tipico)}</div>
+              <span class="cl-off">{o.desconto}% abaixo do preço típico da categoria</span>
+              <div class="cl-spec">{o.resumo}</div>
+              <div class="cl-row cl-act">
+                <a class="cl-wa" href={o.wa} target="_blank" rel="noopener" data-track="clube-oferta">WhatsApp</a>
+                <a class="cl-ver" href={`/imovel/${o.slug}/`}>Ver o imóvel</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="cl-cta">
+        <div><h3>Quer receber as próximas ofertas todo mês?</h3><p>Cadastre-se com nome, e-mail e telefone e conte seu objetivo e sua faixa de valor. As próximas seleções chegam pensadas para o seu perfil.</p></div>
+        <a class="btn btn-gold" href="#cadastro">Quero me cadastrar</a>
+      </div>
+      <p class="cl-small">Valores e disponibilidade são confirmados na apresentação de cada imóvel. Seleção atualizada em {atualizado} a partir dos imóveis anunciados <a href="/imoveis/">no site da VERO</a>. Procurando outra coisa? <a href="#cadastro">Cadastre-se</a> e conte o que você busca.</p>
+    </div>
+  </section>
+
+  <section class="cl-band" id="receba">
+    <div class="cl-wrap cl-two">
+      <div>
+        <span class="cl-lab">Receba todo mês</span>
+        <h2>Uma seleção curta, no lugar de cem anúncios soltos.</h2>
+        <p class="cl-lead">Você não precisa garimpar portal por portal. Todo mês eu separo poucos imóveis que fazem sentido para o seu objetivo e mostro os números que importam antes de você gastar tempo com uma visita.</p>
+        <a class="btn btn-gold" href="#cadastro">Entrar no clube</a>
+      </div>
+      <ol class="cl-steps">
+        {passos.map(([t, d], i) => <li><i>{i + 1}</i><div><b>{t}</b><span>{d}</span></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cl-band cl-alt" id="como">
+    <div class="cl-wrap">
+      <span class="cl-lab">Como funciona · Método VERO</span>
+      <h2>Do cadastro à escritura, com método.</h2>
+      <p class="cl-lead">Ajudamos famílias e investidores a construir patrimônio imobiliário com segurança, previsibilidade e transparência. Cada negócio passa por quatro etapas.</p>
+      <div class="cl-vero">
+        {metodo.map(([l, t, d]) => <div><big>{l}</big><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+      <div class="cl-clear">
+        {clareza.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-band" id="objetivo">
+    <div class="cl-wrap">
+      <div class="cl-two">
+        <div>
+          <span class="cl-lab">Seu objetivo</span>
+          <h2>Cada pessoa compra por um motivo. A seleção começa por ele.</h2>
+          <p class="cl-lead">Não existe um imóvel bom para todo mundo. Por isso a conversa começa por uma pergunta simples: o que você quer com esse imóvel?</p>
+        </div>
+        <div class="cl-fam"><img src="/img/sobre-familia.jpg" alt="Família sentada num terraço olhando o pôr do sol sobre a baía e os prédios da orla" loading="lazy"></div>
+      </div>
+      <div class="cl-prof">
+        {perfis.map((p) => (
+          <article>
+            <span class="cl-lab">{p.rot}</span><h3>{p.tit}</h3><p>{p.txt}</p>
+            <ul>{p.itens.map((it) => <li>{it}</li>)}</ul>
+            <a class="btn btn-gold" href="#cadastro" data-obj={p.rot}>{p.btn}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-band cl-alt">
+    <div class="cl-wrap cl-two">
+      <div>
+        <span class="cl-lab">Antes de decidir</span>
+        <h2>O anúncio mostra o imóvel. Ele não mostra a decisão.</h2>
+        <p class="cl-lead">É fácil se encantar por uma foto bonita e decidir no impulso. O difícil é saber se aquele preço faz sentido, se o imóvel combina com o seu objetivo e o que vem junto com ele depois da compra.</p>
+        <p class="cl-lead">Ainda mais para quem compra de longe: comprar bem em Porto Belo e Itapema pede conhecer a região, o prédio e o momento do mercado.</p>
+      </div>
+      <ul class="cl-risk">
+        {riscos.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cl-band" id="sobre-silvio">
+    <div class="cl-wrap cl-about">
+      <div class="cl-badge">
+        <img src="/img/clube/orla.jpg" alt="Orla de prédios à beira-mar no litoral catarinense ao fim da tarde" loading="lazy">
+        <p>Escritório VERO: Rua 306, nº 200, sala 08 · Itapema, SC</p>
+      </div>
+      <div>
+        <span class="cl-lab">Quem está à frente</span>
+        <h2>Silvio Schio</h2>
+        <p class="cl-lead">Fundei a VERO para atender quem quer comprar no litoral de Santa Catarina com a mesma segurança de quem mora aqui. A maior parte dos nossos clientes vem de outros estados e do exterior, e o atendimento é feito por vídeo, com uma equipe de corretores que conhece Porto Belo e Itapema de perto.</p>
+        <div class="cl-creds">
+          {credenciais.map(([s, b, p]) => <div><small>{s}</small><b>{b}</b><p>{p}</p></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cl-band cl-alt" id="cadastro">
+    <div class="cl-wrap cl-two">
+      <div>
+        <span class="cl-lab">Cadastro do clube</span>
+        <h2>Receba as ofertas todo mês.</h2>
+        <p class="cl-lead">Conte seu objetivo e sua faixa de valor. A conversa já começa no ponto certo, e você só recebe o que faz sentido para você.</p>
+        <p class="cl-lead">Sem spam e sem lista gigante: uma seleção por mês e contato direto comigo.</p>
+      </div>
+      <div class="lead-form cl-form">
+        <form data-origem="clube" novalidate>
+          <input class="hp" type="text" name="empresa" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <h3>Quero entrar no clube</h3>
+          <div class="cl-fg">
+            <div class="full"><label for="cl-nome">Nome</label><input id="cl-nome" name="nome" autocomplete="name" required></div>
+            <div><label for="cl-email">E-mail</label><input id="cl-email" name="email" type="email" autocomplete="email"></div>
+            <div><label for="cl-tel">Telefone / WhatsApp</label><input id="cl-tel" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(DDD) número" required></div>
+            <div><label for="cl-obj">Objetivo</label><select id="cl-obj" name="objetivo"><option>Investir</option><option>Morar no litoral</option><option>Segunda casa</option><option>Ainda estou decidindo</option></select></div>
+            <div><label for="cl-cid">Cidade</label><select id="cl-cid" name="cidade"><option>Porto Belo ou Itapema</option><option>Porto Belo</option><option>Itapema</option></select></div>
+            <div class="full"><label for="cl-faixa">Faixa de valor</label><select id="cl-faixa" name="investimento"><option>Até R$ 500 mil</option><option selected>De R$ 500 mil a R$ 1 milhão</option><option>De R$ 1 a 2 milhões</option><option>Acima de R$ 2 milhões</option></select></div>
+          </div>
+          <label class="consent"><input type="checkbox" name="consentimento" required> <span>Concordo em receber contato da VERO e com a <a href="/politica-de-privacidade/" target="_blank" style="text-decoration:underline">Política de Privacidade</a>.</span></label>
+          <button class="btn btn-gold btn-block" type="submit">Entrar no clube</button>
+          <p class="form-error">Não foi possível enviar. Confira os campos ou fale comigo pelo WhatsApp.</p>
+        </form>
+        <div class="form-success" role="status">
+          <div class="icon">✓</div>
+          <h3>Cadastro recebido!</h3>
+          <p class="sub">Obrigado. Vou falar com você pelo WhatsApp para entender o seu objetivo e mandar a seleção do mês.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const grid = $('cl-grid');
+  const cards = [...grid.querySelectorAll<HTMLElement>('.cl-card')];
+  const q = $<HTMLInputElement>('cl-q');
+  const ord = $<HTMLSelectElement>('cl-ord');
+  const chips = $('cl-chips');
+  const count = $('cl-count');
+  const sem = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  let cat = 'all';
+
+  const draw = () => {
+    const t = sem(q.value.trim());
+    const o = ord.value;
+    const n = (c: HTMLElement, k: string) => Number(c.dataset[k]);
+    const sorted = [...cards].sort((a, b) =>
+      o === 'desc' ? n(b, 'd') - n(a, 'd') : o === 'pa' ? n(a, 'p') - n(b, 'p') : o === 'pd' ? n(b, 'p') - n(a, 'p') : o === 'm2' ? n(a, 'm') - n(b, 'm') : n(a, 'i') - n(b, 'i'));
+    let vis = 0;
+    sorted.forEach((c) => {
+      const ok = (cat === 'all' || c.dataset.c === cat) && (!t || sem(c.dataset.t || '').includes(t));
+      c.hidden = !ok;
+      if (ok) vis++;
+      grid.appendChild(c);
+    });
+    count.textContent = vis
+      ? `Mostrando ${vis} de ${cards.length} ofertas do mês.`
+      : 'Nenhuma oferta com esse filtro. Tente outro bairro ou cadastre-se para receber opções no seu perfil.';
+  };
+  chips.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    cat = b.dataset.c || 'all';
+    chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    draw();
+  });
+  q.addEventListener('input', draw);
+  ord.addEventListener('change', draw);
+  document.querySelectorAll<HTMLElement>('[data-obj]').forEach((a) =>
+    a.addEventListener('click', () => { $<HTMLSelectElement>('cl-obj').value = a.dataset.obj || 'Investir'; }));
+</script>
+
+<style>
+  .cl { --bg2: #F4EFE6; --line2: #E4DACB; --soft: #5B5349; --gold: #8C6B3A; --gold2: #B89763; --wa: #1FAA59; color: var(--white); }
+  .cl :is(h1, h2, h3) { font-family: var(--serif); font-weight: 500; line-height: 1.08; margin: 0 0 .4em; }
+  .cl h1 { font-size: clamp(36px, 5vw, 56px); }
+  .cl h2 { font-size: clamp(30px, 3.8vw, 44px); }
+  .cl h3 { font-size: 22px; }
+  .cl p { margin: 0 0 1em; }
+  .cl-wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+  .cl-band { padding: clamp(56px, 7vw, 96px) 0; scroll-margin-top: 90px; }
+  .cl section, .cl header { scroll-margin-top: 90px; }
+  .cl-alt { background: var(--bg2); border-block: 1px solid var(--line2); }
+  .cl-lab { display: block; color: var(--gold); font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+  .cl-lead { color: var(--soft); font-size: 17px; max-width: 62ch; }
+  .cl-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .cl-hero { padding: clamp(110px, 12vw, 140px) 0 clamp(48px, 6vw, 80px); }
+  .cl-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .cl-ph { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--gold2); aspect-ratio: 4 / 4.6; box-shadow: 0 24px 60px rgba(60, 45, 25, .18); }
+  .cl-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .cl-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(10, 10, 10, .9)); }
+  .cl-cap { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #fff; }
+  .cl-cap b { font-family: var(--serif); font-weight: 500; font-size: 24px; display: block; }
+  .cl-cap span { color: #E9E1D3; font-size: 14px; }
+  .cl-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line2); }
+  .cl-facts b { font-family: var(--serif); font-weight: 500; color: var(--gold); font-size: 28px; display: block; line-height: 1.1; }
+  .cl-facts span { color: var(--soft); font-size: 14px; line-height: 1.45; display: block; margin-top: 4px; }
+  @media (max-width: 820px) { .cl-hero-grid { grid-template-columns: minmax(0, 1fr); } .cl-ph { aspect-ratio: 4 / 4.2; } .cl-facts { grid-template-columns: minmax(0, 1fr); } }
+
+  .cl-note { border: 1px solid var(--gold2); border-radius: 16px; padding: 18px 22px; background: #fff; color: var(--soft); max-width: 900px; margin: 26px 0; }
+  .cl-note b { color: var(--white); }
+  .cl-tools { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 14px; margin: 8px 0 14px; }
+  .cl-tools label, .cl-fg label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--white); }
+  .cl-tools :is(input, select) { width: 100%; min-height: 50px; border-radius: 12px; border: 1px solid #D6C9B4; background: #fff; color: var(--white); font: 16px var(--sans); padding: 0 14px; }
+  @media (max-width: 640px) { .cl-tools { grid-template-columns: minmax(0, 1fr); } }
+  .cl-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .cl-chips button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #D6C9B4; background: #fff; color: var(--white); font: 600 14px var(--sans); cursor: pointer; }
+  .cl-chips button[aria-pressed="true"] { background: var(--white); color: #fff; border-color: var(--white); }
+  .cl-count { color: var(--soft); font-size: 14px; margin-bottom: 20px !important; }
+  .cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; }
+  .cl-card { background: #fff; border: 1px solid var(--line2); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(60, 45, 25, .07); }
+  .cl-card[hidden] { display: none; }
+  .cl-im { position: relative; aspect-ratio: 900 / 640; background: var(--bg2); }
+  .cl-im img { width: 100%; height: 100%; object-fit: cover; }
+  .cl-tag { position: absolute; top: 12px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .cl-tag.c { left: 12px; background: rgba(255, 255, 255, .92); color: var(--white); }
+  .cl-tag.s { right: 12px; background: var(--white); color: #fff; }
+  .cl-bd { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .cl-cat { align-self: flex-start; font-size: 13px; font-weight: 600; color: var(--gold); border: 1px solid var(--line2); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; }
+  .cl-card h3 { font-family: var(--sans); font-size: 18px; font-weight: 700; line-height: 1.3; margin: 0 0 4px; }
+  .cl-loc { color: var(--soft); font-size: 14px; margin-bottom: 12px; }
+  .cl-pr { font-family: var(--serif); font-size: 30px; color: var(--gold); line-height: 1.1; }
+  .cl-m2 { font-size: 14px; color: var(--soft); margin: 4px 0 10px; }
+  .cl-m2 b { color: var(--white); }
+  .cl-off { align-self: flex-start; background: #F6EEDF; color: var(--gold); border: 1px solid var(--gold2); border-radius: 999px; font-size: 13px; font-weight: 600; padding: 5px 12px; }
+  .cl-spec { color: var(--soft); font-size: 14px; border-top: 1px solid var(--line2); margin-top: 14px; padding-top: 12px; flex: 1; }
+  .cl-act { margin-top: 14px; }
+  .cl-act a { flex: 1 1 130px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; font-size: 14px; }
+  .cl-wa { background: var(--wa); color: #fff; }
+  .cl-ver { border: 1px solid var(--white); color: var(--white); }
+  .cl-ver:hover { background: var(--white); color: #fff; }
+  .cl-cta { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; border: 1px solid var(--gold2); border-radius: 20px; padding: 24px 28px; margin-top: 30px; background: #fff; }
+  .cl-cta h3 { margin: 0 0 4px; }
+  .cl-cta p { margin: 0; color: var(--soft); max-width: 60ch; }
+  .cl-small { font-size: 14px; color: var(--soft); border: 1px dashed #D6C9B4; border-radius: 16px; padding: 16px 20px; margin-top: 28px; }
+  .cl-small a { color: var(--gold); text-decoration: underline; }
+
+  .cl-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+  @media (max-width: 860px) { .cl-two { grid-template-columns: minmax(0, 1fr); } }
+  .cl-steps { list-style: none; margin: 0; border: 1px solid var(--gold2); border-radius: 20px; padding: 10px 26px; background: #fff; }
+  .cl-steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line2); }
+  .cl-steps li:last-child { border: 0; }
+  .cl-steps i { font-style: normal; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: var(--serif); }
+  .cl-steps b { display: block; color: var(--white); }
+  .cl-steps span { color: var(--soft); font-size: 15px; }
+
+  .cl-vero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 34px; }
+  .cl-vero div { border-top: 2px solid var(--gold2); padding-top: 18px; }
+  .cl-vero big { font-family: var(--serif); font-size: 54px; line-height: 1; color: var(--gold); display: block; margin-bottom: 8px; }
+  .cl-vero p { color: var(--soft); font-size: 15px; }
+  @media (max-width: 900px) { .cl-vero { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .cl-vero { grid-template-columns: minmax(0, 1fr); } }
+  .cl-clear { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border: 1px solid var(--gold2); border-radius: 22px; padding: 28px; margin-top: 40px; background: #fff; }
+  .cl-clear h3 { font-size: 20px; }
+  .cl-clear p { color: var(--soft); font-size: 15px; margin: 0; }
+  @media (max-width: 820px) { .cl-clear { grid-template-columns: minmax(0, 1fr); } }
+
+  .cl-prof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 34px; }
+  @media (max-width: 900px) { .cl-prof { grid-template-columns: minmax(0, 1fr); } }
+  .cl-prof article { background: #fff; border: 1px solid var(--line2); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; }
+  .cl-prof h3 { font-size: 25px; }
+  .cl-prof p { color: var(--soft); font-size: 15px; }
+  .cl-prof ul { list-style: none; padding: 0; margin: 4px 0 20px; flex: 1; }
+  .cl-prof li { padding: 10px 0 10px 26px; border-top: 1px solid var(--line2); position: relative; font-size: 15px; }
+  .cl-prof li::before { content: "✓"; position: absolute; left: 2px; color: var(--gold); font-weight: 700; }
+  .cl-fam { border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); aspect-ratio: 16 / 10; }
+  .cl-fam img { width: 100%; height: 100%; object-fit: cover; }
+
+  .cl-risk { list-style: none; padding: 0; margin: 0; }
+  .cl-risk li { padding: 16px 0; border-bottom: 1px solid #D9CDB8; }
+  .cl-risk li:first-child { border-top: 1px solid #D9CDB8; }
+  .cl-risk b { display: block; margin-bottom: 2px; color: var(--white); }
+  .cl-risk span { color: var(--soft); font-size: 15px; }
+
+  .cl-about { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+  @media (max-width: 860px) { .cl-about { grid-template-columns: minmax(0, 1fr); } }
+  .cl-badge { border: 1px solid var(--gold2); border-radius: 22px; overflow: hidden; background: #fff; }
+  .cl-badge img { width: 100%; aspect-ratio: 4 / 4.3; object-fit: cover; }
+  .cl-badge p { color: var(--soft); font-size: 15px; margin: 0; padding: 16px 20px; }
+  .cl-creds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .cl-creds div { background: #fff; border: 1px solid var(--line2); border-radius: 16px; padding: 18px; }
+  .cl-creds small { color: var(--gold); font-weight: 600; font-size: 13px; }
+  .cl-creds b { display: block; font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 4px 0; color: var(--white); }
+  .cl-creds p { color: var(--soft); font-size: 14px; margin: 0; }
+  @media (max-width: 560px) { .cl-creds { grid-template-columns: minmax(0, 1fr); } }
+
+  .cl-form { border-color: var(--gold2); }
+  .cl-fg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+  .cl-fg .full { grid-column: 1 / -1; }
+  .cl-fg :is(input, select) { font-size: 16px; }
+  @media (max-width: 560px) { .cl-fg { grid-template-columns: minmax(0, 1fr); } .cl-form { padding: 24px 18px; } }
+</style>

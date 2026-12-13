@@ -17,6 +17,7 @@ const ORIGENS: Record<string, string> = {
   calculadora: 'Calculadora',
   captacao: 'Cadastro de imóvel',
   recrutamento: 'Recrutamento',
+  clube: 'Clube de Investimentos',
 };
 
 const clean = (v: unknown, max = 300) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -51,8 +52,8 @@ export const POST: APIRoute = async ({ request }) => {
   const utm = (body.utm && typeof body.utm === 'object' ? body.utm : {}) as Record<string, string>;
 
   // Corretor que enviou o link (confirmado no painel: o site não confia no nome vindo do navegador)
-  // Cadastro de imóvel (captação) e Recrutamento vão sempre para o Silvio; os demais, para o corretor do link, se houver.
-  const paraSilvio = origemId === 'captacao' || origemId === 'recrutamento';
+  // Cadastro de imóvel (captação), Recrutamento e Clube de Investimentos vão sempre para o Silvio; os demais, para o corretor do link, se houver.
+  const paraSilvio = origemId === 'captacao' || origemId === 'recrutamento' || origemId === 'clube';
   const corretor = paraSilvio
     ? { nome: 'Silvio Schio', kommoNome: 'SILVIO' }
     : await buscaCorretor(clean(body.corretor, 80));
