@@ -18,7 +18,7 @@ const categorias = {
 } as const;
 type Cat = keyof typeof categorias;
 
-const lista: { slug: string; nome: string; bairro: string; cat: Cat; preco: number; area: number; estagio: string; resumo: string }[] = [
+const lista: { slug: string; nome: string; bairro: string; cat: Cat; preco: number; area: number; estagio: string; chamada?: string; resumo: string }[] = [
   { slug: 'diamante-residence-apto-502-itapema-revenda', nome: 'Diamante Residence · Apto 502', bairro: 'Meia Praia, Itapema', cat: 'mp', preco: 1300000, area: 123, estagio: 'Pronto', resumo: '123 m² · 3 dormitórios (1 suíte) · 2 vagas · mobiliado e climatizado' },
   { slug: 'harmony-residence-apto-801-itapema-revenda', nome: 'Harmony Residence · Apto 801', bairro: 'Meia Praia, Itapema', cat: 'mp', preco: 1170000, area: 104, estagio: 'Pronto', resumo: '104 m² · 3 suítes · 2 vagas · piscina aquecida' },
   { slug: 'raro-residencial-apto-901-itapema-revenda', nome: 'Raro Residencial · Apto 901', bairro: 'Morretes, Itapema', cat: 'mo', preco: 520000, area: 70, estagio: 'Na planta', resumo: '70 m² · 2 suítes · 1 vaga · entrega nov/2028' },
@@ -27,7 +27,7 @@ const lista: { slug: string; nome: string; bairro: string; cat: Cat; preco: numb
   { slug: 'mellizo-residence-apto-1302-torre-a-itapema-revenda', nome: 'Mellizo Residence · Apto 1302 A', bairro: 'Morretes, Itapema', cat: 'mo', preco: 550000, area: 67.85, estagio: 'Na planta', resumo: '67,85 m² · 2 suítes · 1 vaga · entrega dez/2028' },
   { slug: 'la-joie-apto-601-itapema-revenda', nome: 'La Joie · Apto 601', bairro: 'Meia Praia, Itapema', cat: 'mp', preco: 1590000, area: 128, estagio: 'Pronto', resumo: '128 m² · 3 suítes · 2 vagas · frente norte · aceita financiamento' },
   { slug: 'sense-106-apto-803-porto-belo-revenda', nome: 'Sense 106 · Apto 803', bairro: 'Perequê, Porto Belo', cat: 'pb', preco: 699000, area: 62, estagio: 'Na planta', resumo: '62 m² · 2 dormitórios (1 suíte) · 1 vaga · entrega dez/2028' },
-  { slug: 'sobrado-rua-beija-flor-unidade-03-porto-belo-revenda', nome: 'Sobrado no Perequê · Unidade 03', bairro: 'Perequê, Porto Belo', cat: 'ca', preco: 650000, area: 96, estagio: 'Pronto', resumo: '96 m² · 2 suítes · 1 vaga · semimobiliado' },
+  { slug: 'apartamento-3-suites-porto-florence-porto-belo-revenda', nome: 'Porto Florence · 3 suítes', bairro: 'Perequê, Porto Belo', cat: 'pb', preco: 1129762, area: 113.98, estagio: 'Na planta', chamada: 'Entrada de R$ 200 mil + 127x de R$ 3.258', resumo: '113,98 m² · 3 suítes · 300 m do mar · próximo ao Hard Rock Café · R$ 260 mil abaixo da tabela da construtora' },
 ];
 
 const brl = (v: number) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
@@ -150,6 +150,7 @@ const credenciais = [
               <div class="cl-pr">{brl(o.preco)}</div>
               <div class="cl-m2"><b>{brl(o.m2)}</b> por m² · típico {brl(categorias[o.cat].tipico)}</div>
               <span class="cl-off">{o.desconto}% abaixo do preço típico da categoria</span>
+              {o.chamada && <div class="cl-chamada">{o.chamada}</div>}
               <div class="cl-spec">{o.resumo}</div>
               <div class="cl-row cl-act">
                 <a class="cl-wa" href={o.wa} target="_blank" rel="noopener" data-track="clube-oferta">Falar no WhatsApp sobre este imóvel</a>
@@ -414,6 +415,7 @@ const credenciais = [
   .cl-m2 { font-size: 14px; color: var(--soft); margin: 4px 0 10px; }
   .cl-m2 b { color: var(--white); }
   .cl-off { align-self: flex-start; background: #F6EEDF; color: var(--gold); border: 1px solid var(--gold2); border-radius: 999px; font-size: 13px; font-weight: 600; padding: 5px 12px; }
+  .cl-chamada { margin-top: 12px; font-weight: 700; font-size: 15px; color: var(--white); }
   .cl-spec { color: var(--soft); font-size: 14px; border-top: 1px solid var(--line2); margin-top: 14px; padding-top: 12px; flex: 1; }
   .cl-act { margin-top: 14px; }
   .cl-act a { flex: 1 1 130px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; font-size: 14px; }
