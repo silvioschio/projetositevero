@@ -1,0 +1,83 @@
+---
+// Política de Privacidade exclusiva do Clube de Investimentos Imobiliários (/clube/privacidade/).
+// Página independente: sem menu, logo ou links do site da VERO; o único caminho de volta é para /clube/.
+import Base from '../../layouts/Base.astro';
+---
+<Base semMenu
+  title="Política de Privacidade | Clube de Investimentos Imobiliários"
+  description="Como o Clube de Investimentos Imobiliários coleta, usa e protege os seus dados pessoais, de acordo com a LGPD."
+  image="/img/clube/orla.jpg"
+  whatsMsg="Olá, Silvio! Tenho uma dúvida sobre a privacidade dos meus dados no Clube de Investimentos Imobiliários.">
+<main class="pv">
+  <nav class="pv-nav">
+    <div class="pv-wrap">
+      <a class="pv-brand" href="/clube/"><i>S</i><span><b>Clube de Investimentos Imobiliários</b><small>Itapema e Porto Belo, com Silvio Schio</small></span></a>
+      <a class="btn btn-outline pv-back" href="/clube/">Voltar ao clube</a>
+    </div>
+  </nav>
+
+  <article class="pv-wrap pv-body">
+    <span class="pv-lab">LGPD</span>
+    <h1>Política de Privacidade do Clube</h1>
+    <p><em>Última atualização: dezembro de 2026.</em></p>
+    <p>O Clube de Investimentos Imobiliários é conduzido por Silvio Schio (CRECI 70.345 F), pela VERO Soluções Imobiliárias (CRECI 11.180-J), com escritório na Rua 306, nº 200, sala 08, Itapema, SC. Esta política explica quais dados coletamos na página do clube, para que os usamos e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+
+    <h2>1. Dados que coletamos</h2>
+    <p>Quando você se cadastra no clube, coletamos os dados que informa: nome, telefone/WhatsApp, e-mail (opcional), objetivo, cidade de interesse e faixa de valor. Também registramos a página de origem e parâmetros de campanha (como UTM), para entender como você chegou até o clube.</p>
+
+    <h2>2. Para que usamos</h2>
+    <ul>
+      <li>Entrar em contato para entender o seu objetivo, prazo e forma de pagamento;</li>
+      <li>Enviar a seleção mensal de imóveis compatível com o seu perfil;</li>
+      <li>Apresentar imóveis por vídeo e acompanhar a negociação, quando você quiser;</li>
+      <li>Melhorar o atendimento e as campanhas do clube.</li>
+    </ul>
+
+    <h2>3. Base legal</h2>
+    <p>Tratamos seus dados com base no seu consentimento, dado ao marcar a caixa de concordância no cadastro, e no legítimo interesse em atender às suas solicitações.</p>
+
+    <h2>4. Compartilhamento</h2>
+    <p>Seus dados ficam no nosso sistema de gestão de clientes (CRM) e são acessados apenas pela nossa equipe de atendimento. Eles podem ser compartilhados com incorporadoras, construtoras ou proprietários somente quando necessário para atender ao seu interesse em um imóvel específico. Não vendemos seus dados.</p>
+
+    <h2>5. Seus direitos</h2>
+    <p>A qualquer momento você pode pedir acesso, correção, portabilidade ou exclusão dos seus dados, além de revogar o consentimento e sair do clube. Basta escrever para verosolucoesimobiliarias@gmail.com ou mandar uma mensagem no WhatsApp (47) 99992-2868.</p>
+
+    <h2>6. Cookies e medição de visitas</h2>
+    <p>A página do clube usa ferramentas de análise (Google Analytics e Vercel Analytics) para contar visitas e medir o desempenho das campanhas. Você pode bloquear ou apagar cookies nas configurações do seu navegador.</p>
+
+    <h2>7. Segurança e retenção</h2>
+    <p>Adotamos medidas técnicas para proteger seus dados e os mantemos apenas pelo tempo necessário para as finalidades acima ou pelo prazo exigido por lei. Se você pedir para sair do clube, deixamos de enviar as seleções mensais.</p>
+
+    <h2>8. Contato</h2>
+    <p>Dúvidas sobre esta política: verosolucoesimobiliarias@gmail.com ou WhatsApp (47) 99992-2868.</p>
+
+    <a class="btn btn-gold" href="/clube/">Voltar ao clube</a>
+  </article>
+
+  <footer class="pv-foot">
+    <div class="pv-wrap">VERO Soluções Imobiliárias · CRECI 11.180-J · Silvio Schio · CRECI 70.345 F · Rua 306, nº 200, sala 08 · Itapema, SC · (47) 99992-2868</div>
+  </footer>
+</main>
+</Base>
+
+<style>
+  .pv { --soft: #5B5349; --gold: #8C6B3A; --line2: #E4DACB; color: var(--white); }
+  .pv-wrap { width: min(820px, 100% - 40px); margin-inline: auto; }
+  .pv-nav { position: sticky; top: 0; z-index: 40; background: rgba(251, 249, 245, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line2); }
+  .pv-nav .pv-wrap { width: min(var(--max), 100% - 40px); display: flex; align-items: center; gap: 20px; min-height: 72px; }
+  .pv-brand { display: flex; align-items: center; gap: 12px; }
+  .pv-brand i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: #F4E9C9; display: grid; place-items: center; font: 500 22px var(--serif); font-style: normal; }
+  .pv-brand b { display: block; font-weight: 700; font-size: 16px; line-height: 1.15; }
+  .pv-brand small { display: block; font-size: 13px; font-weight: 600; color: var(--gold); line-height: 1.3; }
+  .pv-back { margin-left: auto; padding: 12px 20px; }
+  @media (max-width: 560px) { .pv-brand b { font-size: 14px; } .pv-back { display: none; } }
+  .pv-body { padding: clamp(40px, 6vw, 72px) 0; }
+  .pv-lab { display: block; color: var(--gold); font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+  .pv h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.1; margin: 0 0 16px; }
+  .pv h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 34px 0 10px; }
+  .pv p, .pv li { color: var(--soft); font-size: 16px; }
+  .pv p { margin: 0 0 1em; }
+  .pv ul { padding-left: 20px; margin: 0 0 1em; }
+  .pv-body .btn { margin-top: 24px; }
+  .pv-foot { background: #F4EFE6; border-top: 1px solid var(--line2); padding: 32px 0 90px; color: var(--soft); font-size: 14px; }
+</style>
