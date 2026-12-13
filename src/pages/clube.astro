@@ -151,8 +151,7 @@ const credenciais = [
               <span class="cl-off">{o.desconto}% abaixo do preço típico da categoria</span>
               <div class="cl-spec">{o.resumo}</div>
               <div class="cl-row cl-act">
-                <a class="cl-wa" href={o.wa} target="_blank" rel="noopener" data-track="clube-oferta">WhatsApp</a>
-                <a class="cl-ver" href={`/imovel/${o.slug}/`}>Ver o imóvel</a>
+                <a class="cl-wa" href={o.wa} target="_blank" rel="noopener" data-track="clube-oferta">Falar no WhatsApp sobre este imóvel</a>
               </div>
             </div>
           </article>
@@ -403,8 +402,6 @@ const credenciais = [
   .cl-act { margin-top: 14px; }
   .cl-act a { flex: 1 1 130px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-weight: 600; font-size: 14px; }
   .cl-wa { background: var(--wa); color: #fff; }
-  .cl-ver { border: 1px solid var(--white); color: var(--white); }
-  .cl-ver:hover { background: var(--white); color: #fff; }
   .cl-cta { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; border: 1px solid var(--gold2); border-radius: 20px; padding: 24px 28px; margin-top: 30px; background: #fff; }
   .cl-cta h3 { margin: 0 0 4px; }
   .cl-cta p { margin: 0; color: var(--soft); max-width: 60ch; }
